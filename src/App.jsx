@@ -11,7 +11,7 @@ import Home from "./pages/Home";
 export default function App() {
   return (
     <ProjectsProvider>
-      <Router>
+      <Router basename="/testMQ">
         <Box component="main">
           <Routes>
             <Route path="/" element={<Home />} />

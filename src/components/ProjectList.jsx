@@ -96,119 +96,134 @@ export default function ProjectList() {
   return (
     <>
       <Box sx={{ maxWidth: 400, mx: "auto", mt: 4 }}>
-        <List>
-          {projects.map((p) => (
-            <Paper
-              key={p.id}
-              elevation={location.pathname === `/project/${p.id}` ? 8 : 2}
+        {/* <List> */}
+        {projects.map((p) => (
+          <Paper
+            key={p.id}
+            elevation={location.pathname === `/project/${p.id}` ? 8 : 2}
+            sx={{
+              mb: 2,
+              border:
+                location.pathname === `/project/${p.id}`
+                  ? "2px solid"
+                  : "1px solid",
+              borderColor:
+                location.pathname === `/project/${p.id}`
+                  ? "primary.main"
+                  : "divider",
+              cursor: "pointer",
+              transition: "box-shadow 0.2s, border 0.2s",
+            }}
+            onClick={() => navigate(`/project/${p.id}`)}
+          >
+            <Box
               sx={{
-                mb: 2,
-                border:
-                  location.pathname === `/project/${p.id}`
-                    ? "2px solid"
-                    : "1px solid",
-                borderColor:
-                  location.pathname === `/project/${p.id}`
-                    ? "primary.main"
-                    : "divider",
-                cursor: "pointer",
-                transition: "box-shadow 0.2s, border 0.2s",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                p: 2,
+                flexDirection: { xs: "column", sm: "row" },
+                gap: { xs: 1, sm: 0 },
               }}
-              onClick={() => navigate(`/project/${p.id}`)}
             >
-              <ListItem
-                secondaryAction={
-                  <Stack direction="row" spacing={1}>
-                    <IconButton
-                      edge="end"
-                      onClick={async (e) => {
-                        e.stopPropagation();
-                        await handleCopyJson(p);
-                      }}
-                      title="Copy JSON"
-                      color={copySuccess === p.id ? "success" : "default"}
-                    >
-                      {copySuccess === p.id ? (
-                        <AssignmentTurnedInIcon />
-                      ) : (
-                        <ContentCopyIcon />
-                      )}
-                    </IconButton>
-                    <IconButton
-                      edge="end"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        if (window.confirm("Delete project?")) {
-                          deleteProject(p.id);
-                          if (location.pathname === `/project/${p.id}`)
-                            navigate("/");
-                        }
-                      }}
-                      sx={{ color: "error.light" }}
-                    >
-                      <DeleteIcon />
-                    </IconButton>
-                  </Stack>
-                }
+              <Box>
+                <Typography variant="h5" color="primary" fontWeight={700}>
+                  {p.name}
+                </Typography>
+                <Typography variant="subtitle2" color="textSecondary">
+                  {p.broker?.host
+                    ? `${p.broker.protocol}${p.broker.host}${
+                        p.broker.port ? `:${p.broker.port}` : ""
+                      }`
+                    : "No broker"}
+                </Typography>
+              </Box>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: { xs: "row", sm: "row" },
+                  flexWrap: { xs: "wrap", sm: "nowrap" },
+                  justifyContent: "flex-end",
+                  alignItems: "center",
+                  width: { xs: "100%", sm: "auto" },
+                  gap: 1,
+                  mt: { xs: 1, sm: 0 },
+                }}
               >
-                <ListItemText
-                  primary={
-                    <Typography variant="h6" color="primary">
-                      {p.name}
-                    </Typography>
-                  }
-                  secondary={
-                    p.broker?.host
-                      ? `${p.broker.protocol}${p.broker.host}${
-                          p.broker.port ? `:${p.broker.port}` : ""
-                        }`
-                      : "No broker"
-                  }
-                />
-              </ListItem>
-            </Paper>
-          ))}
-          <Paper
-            elevation={2}
-            sx={{
-              mb: 2,
-              border: "2px dashed",
-              borderColor: "primary.main",
-              cursor: "pointer",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              py: 2,
-              transition: "box-shadow 0.2s, border 0.2s",
-            }}
-            onClick={() => setOpen(true)}
-          >
-            <AddIcon sx={{ mr: 1 }} color="primary" />
-            <Typography color="primary" fontWeight="bold">
-              Create new project
-            </Typography>
+                <IconButton
+                  edge="end"
+                  onClick={async (e) => {
+                    e.stopPropagation();
+                    await handleCopyJson(p);
+                  }}
+                  title="Copy JSON"
+                  color={copySuccess === p.id ? "success" : "default"}
+                >
+                  {copySuccess === p.id ? (
+                    <AssignmentTurnedInIcon />
+                  ) : (
+                    <ContentCopyIcon />
+                  )}
+                </IconButton>
+                <IconButton
+                  edge="end"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    if (window.confirm("Delete project?")) {
+                      deleteProject(p.id);
+                      if (location.pathname === `/project/${p.id}`)
+                        navigate("/");
+                    }
+                  }}
+                  sx={{ color: "error.light" }}
+                >
+                  <DeleteIcon />
+                </IconButton>
+              </Box>
+            </Box>
           </Paper>
-          <Paper
-            elevation={2}
-            sx={{
-              mb: 2,
-              border: "2px dashed",
-              borderColor: "secondary.main",
-              cursor: "pointer",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              py: 2,
-              transition: "box-shadow 0.2s, border 0.2s",
-            }}
-            onClick={() => setJsonPasteDialog(true)}
-          >
-            <PasteIcon sx={{ mr: 1 }} color="secondary" />
-            <Typography color="secondary" fontWeight="bold">
-              Import project from JSON
-            </Typography>
-          </Paper>
-        </List>
+        ))}
+        <Paper
+          elevation={2}
+          sx={{
+            mb: 2,
+            border: "2px dashed",
+            borderColor: "primary.main",
+            cursor: "pointer",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            py: 2,
+            transition: "box-shadow 0.2s, border 0.2s",
+          }}
+          onClick={() => setOpen(true)}
+        >
+          <AddIcon sx={{ mr: 1 }} color="primary" />
+          <Typography color="primary" fontWeight="bold">
+            Create new project
+          </Typography>
+        </Paper>
+        <Paper
+          elevation={2}
+          sx={{
+            mb: 2,
+            border: "2px dashed",
+            borderColor: "secondary.main",
+            cursor: "pointer",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            py: 2,
+            transition: "box-shadow 0.2s, border 0.2s",
+          }}
+          onClick={() => setJsonPasteDialog(true)}
+        >
+          <PasteIcon sx={{ mr: 1 }} color="secondary" />
+          <Typography color="secondary" fontWeight="bold">
+            Import project from JSON
+          </Typography>
+        </Paper>
+        {/* </List> */}
       </Box>
 
       <Dialog open={open} onClose={() => setOpen(false)} fullWidth>

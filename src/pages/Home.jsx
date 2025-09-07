@@ -17,9 +17,9 @@ const Home = () => {
         component="img"
         src={logo}
         alt="Logo"
-        sx={{ mb: 4, width: "90%", maxWidth: 400 }}
+        sx={{ mb: 4, width: "80%", maxWidth: 400 }}
       />
-      <Box sx={{ width: "100%" }}>
+      <Box sx={{ width: "80%", maxWidth: 600 }}>
         <ProjectList />
       </Box>
     </Box>
